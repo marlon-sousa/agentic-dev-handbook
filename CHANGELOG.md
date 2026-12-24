@@ -11,4 +11,5 @@ What each release asks projects to do differently. [CONTRIBUTING.md](CONTRIBUTIN
 - `agents`: every issue and comment an agent writes on GitHub starts by saying so. ([#6](https://github.com/marlon-sousa/agentic-dev-handbook/issues/6))
 - `quality`: the behaviour is agreed with the maintainer and written in the specification before the code. ([#9](https://github.com/marlon-sousa/agentic-dev-handbook/issues/9))
 - `writing`: everything a person reads works well with a screen reader, and every reply to the maintainer starts with a heading. ([#11](https://github.com/marlon-sousa/agentic-dev-handbook/issues/11))
+- The handbook itself: it has [a site](https://marlon-sousa.com/agentic-dev-handbook/), which shows the rules, the skills and the agents of the latest release. ([#28](https://github.com/marlon-sousa/agentic-dev-handbook/issues/28))
 - The handbook itself: a release is checked before it is published, with every one of its issues completed and every area installed in an empty project. ([#14](https://github.com/marlon-sousa/agentic-dev-handbook/issues/14))

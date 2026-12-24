@@ -48,3 +48,14 @@ jobs:
           persist-credentials: false
       - run: python3 tools/release.py "$GITHUB_REF_NAME" > "$RUNNER_TEMP/notes.md"
       - run: gh release create "$GITHUB_REF_NAME" --verify-tag --title "$GITHUB_REF_NAME" --notes-file "$RUNNER_TEMP/notes.md"
+
+  site:
+    name: site
+    needs: publish
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/site.yml
+    with:
+      version: ${{ github.ref_name }}

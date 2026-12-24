@@ -51,6 +51,7 @@ A release is a git tag, such as `v0.1.0`, and gathers several approved issues. T
    - the changelog has no section for it, an entry there links to no issue, or an issue is named there without a full link to it, or a line there is not part of an entry;
    - a linked issue is not closed as completed;
    - an area cannot be installed.
+4. The workflow then publishes the [site](site/README.md), which shows the latest release.
 
 When an issue is not completed, finish what is missing, close it as completed, and run the workflow again. If that work is not in the tag, or a file is wrong, delete the tag, make the correction in a pull request, and tag again.
 

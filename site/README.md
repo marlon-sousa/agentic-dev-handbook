@@ -21,7 +21,7 @@ Two environment variables, both optional, choose it:
 - `HANDBOOK_ROOT`: the folder of the handbook to show. Without it, this checkout.
 - `HANDBOOK_VERSION`: the release that folder holds, such as `v0.1.0`. The pages show it and link to its files on GitHub. Without it, they say "work in progress" and link to `main`.
 
-README.md must keep its sections "Using it in a project", which is a page of its own, and "Licence", which the foot of every page holds.
+README.md must keep three sections, which the front page leaves out: "Reading it", which leads to the site, "Using it in a project", which is a page of its own, and "Licence", which the foot of every page holds.
 
 ## Checks
 
@@ -36,3 +36,9 @@ README.md must keep its sections "Using it in a project", which is a page of its
 7. `npm run layout`: no page scrolls sideways, from 360 to 1280 pixels wide.
 
 The last two need Playwright's Chromium: `npx playwright install chromium`.
+
+## Publishing
+
+The release workflow publishes the site after each release, through `.github/workflows/site.yml`. To correct the site between releases, merge the correction and run that workflow by hand, from `main`, with the latest release's version. The site's own code then comes from `main`, and what it shows from the release. The site shows one release at a time, so running it with an older one takes the site back.
+
+It uses GitHub Pages, set in the repository's settings to deploy from GitHub Actions. The environment `github-pages` lets `main` and the tags that start with `v` deploy.
