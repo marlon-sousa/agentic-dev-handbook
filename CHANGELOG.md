@@ -5,3 +5,4 @@ What each release asks projects to do differently. [CONTRIBUTING.md](CONTRIBUTIN
 ## Unreleased
 
 - `agents`: every change is approved by an independent reviewer before its pull request is opened. A project can add review items of its own in `docs/REVIEW.md`. ([#3](https://github.com/marlon-sousa/agentic-dev-handbook/issues/3))
+- `agents`: a pull request does one thing, ideally in under 300 lines of code, and pull requests that depend on each other are opened as a GitHub stack. ([#2](https://github.com/marlon-sousa/agentic-dev-handbook/issues/2))
