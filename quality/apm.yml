@@ -1,0 +1,4 @@
+name: handbook-quality
+version: 0.0.0
+description: The specification, the tests and the checks a change must pass.
+license: MIT OR Apache-2.0
