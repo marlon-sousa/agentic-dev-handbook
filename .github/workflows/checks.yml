@@ -25,5 +25,7 @@ jobs:
           node-version: 22
       - run: npm ci
         working-directory: site
+      - run: npx playwright install --with-deps chromium
+        working-directory: site
       - run: npm run verify
         working-directory: site
