@@ -4,7 +4,7 @@ How we work and how we build: the process, architecture and language rules share
 
 Each project used to carry its own copy of these rules, and the copies drifted apart. Here each rule is written once, released under a version, and installed by the projects that want it.
 
-**Nothing is released yet.** The first areas are being written. [CONTRIBUTING.md](CONTRIBUTING.md) says how the handbook itself is changed and released.
+**Nothing is released yet.** The first version will hold the first rules of `agents`, `quality` and `writing`. [CONTRIBUTING.md](CONTRIBUTING.md) says how the handbook itself is changed and released.
 
 ## Areas
 
@@ -37,7 +37,8 @@ targets: [claude]
 dependencies:
   apm:
     - marlon-sousa/agentic-dev-handbook/agents#v0.1.0
-    - marlon-sousa/agentic-dev-handbook/architecture#v0.1.0
+    - marlon-sousa/agentic-dev-handbook/quality#v0.1.0
+    - marlon-sousa/agentic-dev-handbook/writing#v0.1.0
 ```
 
 Then `apm install` writes the files into the project, and `apm.lock.yaml` records the exact commit they came from.

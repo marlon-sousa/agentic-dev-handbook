@@ -10,3 +10,4 @@ What each release asks projects to do differently. [CONTRIBUTING.md](CONTRIBUTIN
 - `agents`: an agent asks the maintainer one question at a time, in a plain message that holds all they need to decide. ([#5](https://github.com/marlon-sousa/agentic-dev-handbook/issues/5))
 - `agents`: every issue and comment an agent writes on GitHub starts by saying so. ([#6](https://github.com/marlon-sousa/agentic-dev-handbook/issues/6))
 - `quality`: the behaviour is agreed with the maintainer and written in the specification before the code. ([#9](https://github.com/marlon-sousa/agentic-dev-handbook/issues/9))
+- `writing`: everything a person reads works well with a screen reader, and every reply to the maintainer starts with a heading. ([#11](https://github.com/marlon-sousa/agentic-dev-handbook/issues/11))
