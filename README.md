@@ -6,6 +6,10 @@ Each project used to carry its own copy of these rules, and the copies drifted a
 
 **Nothing is released yet.** The first version will hold the first rules of `agents`, `quality` and `writing`. [CONTRIBUTING.md](CONTRIBUTING.md) says how the handbook itself is changed and released.
 
+## Reading it
+
+The rules, the skills and the changelog of the latest release can be read on [the handbook's site](https://marlon-sousa.com/agentic-dev-handbook/).
+
 ## Areas
 
 The handbook is divided into areas. Each one is a folder and a package of its own, so a project can start with one area and add others later.

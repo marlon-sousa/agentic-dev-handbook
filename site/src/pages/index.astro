@@ -5,8 +5,8 @@ import { read, sections } from '../lib/handbook.ts';
 import { render } from '../lib/render.ts';
 
 const readme = sections(read('README.md'));
-// The other pages and the footer hold these.
-for (const name of ['Using it in a project', 'Licence']) {
+// These are the site itself, a page of its own, and the footer.
+for (const name of ['Reading it', 'Using it in a project', 'Licence']) {
 	if (!readme.named.delete(name)) throw new Error(`README.md has no section "${name}".`);
 }
 const html = await render([readme.start, ...readme.named.values()].join(''), { from: 'README.md' });
