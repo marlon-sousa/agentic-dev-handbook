@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import { read, sections } from '../lib/handbook.ts';
+import { render } from '../lib/render.ts';
+
+const text = sections(read('README.md')).named.get('Using it in a project');
+if (!text) throw new Error('README.md has no section "Using it in a project".');
+const html = await render(text.slice(text.indexOf('\n')), { from: 'README.md' });
+---
+
+<Base title="Installing the handbook" description="How a project installs the areas of the handbook it wants, with APM.">
+	<h1>Installing the handbook</h1>
+	<Fragment set:html={html} />
+</Base>

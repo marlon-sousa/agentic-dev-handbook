@@ -31,7 +31,7 @@ The document says what the rule is, and the issue says why. An agent working in 
 1. A pull request changes one rule or one process, and names its issue.
 2. It adds a line to `CHANGELOG.md`, under "Unreleased", with a link to the issue. The line says what a project now does differently.
 3. Before it is opened, an independent reviewer reads it: one given the change, not its author's reasoning. The reviewer checks that the rule is clear, contradicts no other rule, repeats none, and says what the issue agreed, no more and no less.
-4. Its checks pass: the tests of `tools/`, and the installation of every area in an empty project. To run them, install `apm-cli` at the version that `.github/workflows/checks.yml` names, then run `python3 -m unittest discover tools` and `python3 tools/check_install.py`.
+4. Its checks pass: the tests of `tools/`, the installation of every area in an empty project, and those of the [site](site/README.md). To run them, install `apm-cli` at the version that `.github/workflows/checks.yml` names, then run `python3 -m unittest discover tools`, `python3 tools/check_install.py` and the checks that `site/README.md` describes.
 5. Only the maintainer merges.
 
 An agent working in a project never edits the installed rules there. It proposes the change here.

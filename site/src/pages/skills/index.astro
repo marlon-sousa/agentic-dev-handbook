@@ -1,0 +1,41 @@
+---
+import { base } from '../../../site.config.mjs';
+import Base from '../../layouts/Base.astro';
+import { areas } from '../../lib/handbook.ts';
+
+const all = areas();
+const GROUPS = [
+	{
+		id: 'skills',
+		title: 'Skills',
+		about: 'An agent loads a skill when it does the task the skill is for.',
+		items: all.flatMap((area) => area.skills),
+	},
+	{
+		id: 'agents',
+		title: 'Agents',
+		about: 'An agent of the handbook does a job for another agent, with its own instructions, model and effort.',
+		items: all.flatMap((area) => area.agents),
+	},
+];
+---
+
+<Base title="Skills and agents" description="The skills and agents of the handbook, and when each one is used.">
+	<h1>Skills and agents</h1>
+	{
+		GROUPS.filter((group) => group.items.length > 0).map((group) => (
+			<section aria-labelledby={group.id}>
+				<h2 id={group.id}>{group.title}</h2>
+				<p>{group.about}</p>
+				{group.items.map((item) => (
+					<>
+						<h3 id={item.name}>
+							<a href={`${base}/skills/${item.name}/`}>{item.title}</a>
+						</h3>
+						<p>{item.settings.description}</p>
+					</>
+				))}
+			</section>
+		))
+	}
+</Base>

@@ -1,0 +1,51 @@
+---
+import Base from '../layouts/Base.astro';
+import { areas } from '../lib/handbook.ts';
+import { sourceHref } from '../lib/links.ts';
+import { render } from '../lib/render.ts';
+
+const listed = await Promise.all(
+	areas()
+		.filter((area) => area.rules.length > 0)
+		.map(async (area) => ({
+			...area,
+			rules: await Promise.all(
+				area.rules.map(async (rule) => ({
+					...rule,
+					html: await render(rule.body, { from: rule.file, deeper: 2, prefix: `${rule.name}-` }),
+				})),
+			),
+		})),
+);
+---
+
+<Base title="Rules" description="Every rule of the handbook, by area, as agents read it.">
+	<h1>Rules</h1>
+	<p>Each rule is shown as agents read it: what to do, and then why.</p>
+	{
+		listed.map((area) => (
+			<section aria-labelledby={area.name}>
+				<h2 id={area.name}>
+					The <code>{area.name}</code> area
+				</h2>
+				<p>{area.description}</p>
+				{area.rules.map((rule) => (
+					<>
+						<h3 id={rule.name}>{rule.title}</h3>
+						<p class="muted">
+							{rule.settings.applyTo ? (
+								<>
+									Loaded for the files <code>{rule.settings.applyTo}</code>.
+								</>
+							) : (
+								'Always loaded.'
+							)}{' '}
+							<a href={sourceHref(rule.file)}>Source of {rule.name} on GitHub</a>.
+						</p>
+						<Fragment set:html={rule.html} />
+					</>
+				))}
+			</section>
+		))
+	}
+</Base>

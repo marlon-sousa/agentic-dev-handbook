@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import { read } from '../lib/handbook.ts';
+import { render } from '../lib/render.ts';
+
+const html = await render(read('CHANGELOG.md'), { from: 'CHANGELOG.md' });
+---
+
+<Base title="Changelog" description="What each release of the handbook asks projects to do differently.">
+	<Fragment set:html={html} />
+</Base>
