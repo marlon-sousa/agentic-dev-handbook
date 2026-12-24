@@ -31,7 +31,8 @@ The document says what the rule is, and the issue says why. An agent working in 
 1. A pull request changes one rule or one process, and names its issue.
 2. It adds a line to `CHANGELOG.md`, under "Unreleased", with a link to the issue. The line says what a project now does differently.
 3. Before it is opened, an independent reviewer reads it: one given the change, not its author's reasoning. The reviewer checks that the rule is clear, contradicts no other rule, repeats none, and says what the issue agreed, no more and no less.
-4. Only the maintainer merges.
+4. Its checks pass: the tests of `tools/`, and the installation of every area in an empty project. To run them, install `apm-cli` at the version that `.github/workflows/checks.yml` names, then run `python3 -m unittest discover tools` and `python3 tools/check_install.py`.
+5. Only the maintainer merges.
 
 An agent working in a project never edits the installed rules there. It proposes the change here.
 
@@ -43,8 +44,15 @@ A project can install a change that is not released yet, from its branch, to try
 
 A release is a git tag, such as `v0.1.0`, and gathers several approved issues. The maintainer says when it is time. An urgent rule can be released alone.
 
-1. A pull request gives the version to the "Unreleased" part of `CHANGELOG.md` and to the `apm.yml` of every area.
-2. The maintainer merges it, and tags the merge commit.
+1. A pull request gives the version to the "Unreleased" part of `CHANGELOG.md`, whose heading becomes the tag, such as `## v0.1.0`, and to the `apm.yml` of every area, such as `0.1.0`. For the first release, it also changes what README.md says about nothing being released yet.
+2. The maintainer merges it, tags the merge commit and pushes the tag.
+3. A workflow checks the release, and creates it on GitHub with the changelog's section as its notes. It refuses, naming every problem it finds, when:
+   - the tag is not the version of every area;
+   - the changelog has no section for it, an entry there links to no issue, or an issue is named there without a full link to it, or a line there is not part of an entry;
+   - a linked issue is not closed as completed;
+   - an area cannot be installed.
+
+When an issue is not completed, finish what is missing, close it as completed, and run the workflow again. If that work is not in the tag, or a file is wrong, delete the tag, make the correction in a pull request, and tag again.
 
 All areas share one version. Its numbers say what a project has to do, so in `v1.2.3`:
 
