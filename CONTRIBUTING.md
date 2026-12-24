@@ -29,7 +29,7 @@ The document says what the rule is, and the issue says why. An agent working in 
 ## Pull requests
 
 1. A pull request changes one rule or one process, and names its issue.
-2. It adds a line to `CHANGELOG.md`, under "Unreleased", with a link to the issue. The line says what a project now does differently.
+2. It adds a line to `CHANGELOG.md`, under "Unreleased", with a link to the issue, and adds that heading at the top when it is not there. The line says what a project now does differently.
 3. Before it is opened, an independent reviewer reads it: one given the change, not its author's reasoning. The reviewer checks that the rule is clear, contradicts no other rule, repeats none, and says what the issue agreed, no more and no less.
 4. Its checks pass: the tests of `tools/`, the installation of every area in an empty project, and those of the [site](site/README.md). To run them, install `apm-cli` at the version that `.github/workflows/checks.yml` names, then run `python3 -m unittest discover tools`, `python3 tools/check_install.py` and the checks that `site/README.md` describes.
 5. Only the maintainer merges.
@@ -44,7 +44,7 @@ A project can install a change that is not released yet, from its branch, to try
 
 A release is a git tag, such as `v0.1.0`, and gathers several approved issues. The maintainer says when it is time. An urgent rule can be released alone.
 
-1. A pull request gives the version to the "Unreleased" part of `CHANGELOG.md`, whose heading becomes the tag, such as `## v0.1.0`, and to the `apm.yml` of every area, such as `0.1.0`. For the first release, it also changes what README.md says about nothing being released yet.
+1. A pull request gives the version to the "Unreleased" part of `CHANGELOG.md`, whose heading becomes the tag, such as `## v0.1.0`, and to the `apm.yml` of every area, such as `0.1.0`.
 2. The maintainer merges it, tags the merge commit and pushes the tag.
 3. A workflow checks the release, and creates it on GitHub with the changelog's section as its notes. It refuses, naming every problem it finds, when:
    - the tag is not the version of every area;

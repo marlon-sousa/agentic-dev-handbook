@@ -4,7 +4,7 @@ How we work and how we build: the process, architecture and language rules share
 
 Each project used to carry its own copy of these rules, and the copies drifted apart. Here each rule is written once, released under a version, and installed by the projects that want it.
 
-**Nothing is released yet.** The first version will hold the first rules of `agents`, `quality` and `writing`. [CONTRIBUTING.md](CONTRIBUTING.md) says how the handbook itself is changed and released.
+[CONTRIBUTING.md](CONTRIBUTING.md) says how the handbook itself is changed and released.
 
 ## Reading it
 
@@ -12,7 +12,7 @@ The rules, the skills and the changelog of the latest release can be read on [th
 
 ## Areas
 
-The handbook is divided into areas. Each one is a folder and a package of its own, so a project can start with one area and add others later.
+The handbook is divided into areas. Each one is a folder and a package of its own, so a project can start with one area and add others later. Today `agents`, `quality` and `writing` can be installed, and the others have no rules yet.
 
 - `agents`: how agents work, such as planning, working in parallel, stacking pull requests and reviewing.
 - `architecture`: the domain, its services and policies, ports and adapters, whatever the language.
@@ -32,7 +32,7 @@ A rule reaches an agent when it is needed, so each text is written as one of fou
 
 ## Using it in a project
 
-The handbook is installed with [APM](https://github.com/microsoft/apm), a package manager for agent files. Once there is a release, a project lists the areas it wants in its `apm.yml`, all at the same version. For example, with `v0.1.0`:
+The handbook is installed with [APM](https://github.com/microsoft/apm), a package manager for agent files. A project lists the areas it wants in its `apm.yml`, all at the same version. For example, with `v0.1.0`:
 
 ```yaml
 name: my-project

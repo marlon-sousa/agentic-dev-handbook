@@ -1,4 +1,4 @@
 name: handbook-agents
-version: 0.0.0
+version: 0.1.0
 description: How agents work, such as having changes reviewed and stacking pull requests.
 license: MIT OR Apache-2.0
