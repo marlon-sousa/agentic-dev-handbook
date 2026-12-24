@@ -35,7 +35,8 @@ For each item, list every place in the change where it applies, not only the fir
 6. **Copied patterns:** everything copied from elsewhere, reviewed where it came from too. What is wrong there is a finding in both places.
 7. **Claims:** every statement about what a library or a tool does, against its source or its documentation.
 8. **The pull request:** the commit messages and the description, against the change and the issues. It does one thing.
-9. **The project's checks,** run at the revision you review.
+9. **The rules:** list every file under `.claude/rules` at the revision you review, in subfolders too, and read every rule that applies. One without `paths` always does. One with `paths` does when a pattern there matches a file the change touches, and a pattern without a slash matches in any folder. Check the change against each rule, whether it comes from the handbook or from the project.
+10. **The project's checks,** run at the revision you review.
 
 ## What you report
 
