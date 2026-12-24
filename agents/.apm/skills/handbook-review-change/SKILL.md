@@ -7,7 +7,7 @@ description: How to have a change reviewed by the independent reviewer. Use befo
 
 ## Starting the reviewer
 
-Start the agent `handbook-reviewer` as a new agent, never as a fork of yourself, which would carry your reasoning. If your tool cannot start agents by name, start one on Opus, or the most capable model you have, at high effort, and give it the text of the reviewer's file, `.claude/agents/handbook-reviewer.md`.
+Start the agent `handbook-reviewer` as a new agent, never as a fork of yourself, which would carry your reasoning. If you cannot start it by name, start a new agent on the model and at the effort that `.claude/agents/handbook-reviewer.md` names, and give it the text of that file.
 
 Give it:
 

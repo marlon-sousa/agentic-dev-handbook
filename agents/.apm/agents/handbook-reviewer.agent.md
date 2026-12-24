@@ -1,6 +1,6 @@
 ---
 name: handbook-reviewer
-description: Independent reviewer of a change. Use before a pull request is opened and after every later push. Give it the commits, the issues, the documents that bind the change and the draft description, never your reasoning.
+description: Independent reviewer of a change. Use before a pull request is opened and after every later push. Give it the commits, the issues, the documents that bind the change and the draft description.
 model: opus
 effort: high
 tools: Read, Grep, Glob, Bash, WebFetch, WebSearch
