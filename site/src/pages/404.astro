@@ -1,0 +1,10 @@
+---
+import { base } from '../../site.config.mjs';
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Page not found" description="There is no page of the handbook at this address.">
+	<h1>Page not found</h1>
+	<p>There is no page at this address. It may have moved, or the address may be mistyped.</p>
+	<p>Go to the <a href={`${base}/`}>front page</a>, or read <a href={`${base}/rules/`}>the rules</a>.</p>
+</Base>

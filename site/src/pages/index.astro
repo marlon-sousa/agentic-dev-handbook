@@ -1,0 +1,23 @@
+---
+import { base } from '../../site.config.mjs';
+import Base from '../layouts/Base.astro';
+import { read, sections } from '../lib/handbook.ts';
+import { render } from '../lib/render.ts';
+
+const readme = sections(read('README.md'));
+// The other pages and the footer hold these.
+for (const name of ['Using it in a project', 'Licence']) {
+	if (!readme.named.delete(name)) throw new Error(`README.md has no section "${name}".`);
+}
+const html = await render([readme.start, ...readme.named.values()].join(''), { from: 'README.md' });
+---
+
+<Base description="Process, architecture and language rules shared by several projects, for people and for the agents that work with them.">
+	<Fragment set:html={html} />
+	<h2 id="where-to-go-next">Where to go next</h2>
+	<ul>
+		<li><a href={`${base}/rules/`}>The rules</a>, by area.</li>
+		<li><a href={`${base}/skills/`}>The skills and agents</a>, with their full text.</li>
+		<li><a href={`${base}/installing/`}>Installing the handbook</a> in a project.</li>
+	</ul>
+</Base>

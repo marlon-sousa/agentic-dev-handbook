@@ -1,0 +1,39 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { base } from '../../../site.config.mjs';
+import Base from '../../layouts/Base.astro';
+import { areas } from '../../lib/handbook.ts';
+import { sourceHref } from '../../lib/links.ts';
+import { render } from '../../lib/render.ts';
+
+export const getStaticPaths = (() =>
+	areas()
+		.flatMap((area) => [...area.skills, ...area.agents])
+		.map((item) => ({ params: { name: item.name }, props: { item } }))) satisfies GetStaticPaths;
+
+const { item } = Astro.props;
+const { description, model, effort, tools } = item.settings;
+const html = await render(item.body, { from: item.file });
+---
+
+<Base title={item.title} description={String(description)}>
+	<h1>{item.title}</h1>
+	<p class="lede">{description}</p>
+	{
+		model && (
+			<p>
+				It runs on the model <code>{model}</code>
+				{effort && (
+					<>
+						, at <code>{effort}</code> effort
+					</>
+				)}
+				.{tools && ` It may use these tools: ${tools}.`}
+			</p>
+		)
+	}
+	<p class="muted">
+		<a href={sourceHref(item.file)}>Source of {item.name} on GitHub</a>. Back to <a href={`${base}/skills/`}>all skills and agents</a>.
+	</p>
+	<Fragment set:html={html} />
+</Base>
