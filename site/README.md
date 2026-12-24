@@ -29,5 +29,10 @@ README.md must keep its sections "Using it in a project", which is a page of its
 
 1. `npm test`: how files are taken apart and rendered, with no text lost and every block of code in reach of a keyboard.
 2. `npm run check`: the types.
-3. `npm run build`: a build that fails on any error it prints.
-4. `npm run pages`: every page was built, every rule is shown, headings skip no level, and links inside the site lead somewhere.
+3. `npm run contrast`: the contrast of the colours used for text and for the focus, in light and dark, as WCAG 2.1 AA asks.
+4. `npm run build`: a build that fails on any error it prints.
+5. `npm run pages`: every page was built, every rule is shown, headings skip no level, and links inside the site lead somewhere.
+6. `npm run a11y`: every page against the rules of axe, in light and dark.
+7. `npm run layout`: no page scrolls sideways, from 360 to 1280 pixels wide.
+
+The last two need Playwright's Chromium: `npx playwright install chromium`.

@@ -8,10 +8,13 @@
   "scripts": {
     "dev": "astro dev",
     "check": "astro check",
+    "contrast": "node scripts/contrast.mjs",
     "build": "node scripts/build-strict.mjs",
     "pages": "node scripts/pages.mjs",
+    "a11y": "node scripts/a11y.mjs",
+    "layout": "node scripts/layout.mjs",
     "test": "node --test src/lib/*.test.ts",
-    "verify": "npm test && npm run check && npm run build && npm run pages"
+    "verify": "npm test && npm run check && npm run contrast && npm run build && npm run pages && npm run a11y && npm run layout"
   },
   "dependencies": {
     "@shikijs/rehype": "4.8.2",
@@ -27,9 +30,11 @@
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
+    "@axe-core/playwright": "4.13.0",
     "@types/hast": "3.0.5",
     "@types/mdast": "4.0.4",
     "@types/node": "22.20.4",
+    "playwright": "1.65.1",
     "typescript": "6.0.3"
   }
 }
